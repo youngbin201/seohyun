@@ -1,0 +1,43 @@
+﻿이 캐릭터를 만드는 데 쓴 외부 자료
+========================================================
+
+1. 동작 (idle, concept, apose, tpose 를 뺀 21개)
+   Mesh2Motion   https://github.com/Mesh2Motion/mesh2motion-app
+   동작 데이터(아트 에셋): CC0 1.0 (표기 의무 없음)
+   이 캐릭터의 골격에 맞게 옮기고 다듬었음
+
+2. 동작 idle
+   ChatVRM 의 idle_loop.vrma   https://github.com/pixiv/ChatVRM
+   MIT License (아래 전문)
+   이 캐릭터의 골격에 맞게 옮기고 다듬었음
+
+3. 몸의 바탕 메시
+   VRoid Studio 샘플 아바타 HairSample_Female, CC0 1.0 (표기 의무 없음)
+   몸, 얼굴, 옷은 새로 조형하고 다시 짰음
+
+concept, apose, tpose 포즈와 텍스처, 머리카락, 의상은 이 캐릭터용으로 새로 만든 것.
+
+--------------------------------------------------------
+ChatVRM
+--------------------------------------------------------
+MIT License
+
+Copyright (c) 2023 pixiv Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

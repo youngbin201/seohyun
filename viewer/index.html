@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>한서현 캐릭터 뷰어</title>
+<meta name="description" content="후드티와 반바지 차림의 애니메이션풍 게임용 3D 캐릭터 한서현. 돌려 보고, 옷과 머리를 켜고 끄고, 표정과 말하기, 동작과 물리를 바꿔 볼 수 있어요.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="한서현 3D 캐릭터. 끌면 어느 방향으로든 돌아가고, 휠이나 두 손가락으로 확대돼요. 화살표 키로 돌리고, 시프트와 화살표 키로 옮기고, 더하기와 빼기 키로 확대해요."></canvas>
+<header id="who"><h1>한서현</h1><p>21살, 대학생</p></header>
+<div id="quick" role="group" aria-label="빠른 조작">
+  <button id="q-home" type="button" aria-label="처음 시점으로" title="처음 시점으로"><svg viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500M4.500 4.500v4h4"/></svg></button>
+  <button id="q-pause" type="button" aria-label="멈추기" title="멈추기"><svg viewBox="0 0 24 24"><path class="on-play" d="M8.500 5.500v13M15.500 5.500v13"/><path class="on-pause" d="M8 5.500v13l10.500-6.500Z"/></svg></button>
+  <button id="q-panel" type="button" aria-label="패널 접기" title="패널 접기" aria-expanded="true" aria-controls="panel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></button>
+</div>
+<p id="say" hidden><b>서현</b><span id="said"></span></p>
+<section id="panel" aria-label="캐릭터 조작"><div id="tabs" role="tablist" aria-label="조작 항목"></div><div id="pages"></div></section>
+<div id="load"><strong>한서현</strong><p id="load-text">캐릭터를 불러오는 중이에요</p><div id="load-bar" role="progressbar" aria-label="불러온 양" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
+<noscript><p id="nojs">이 뷰어는 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

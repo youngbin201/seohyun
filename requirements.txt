@@ -1,0 +1,11 @@
+numpy==2.5.5
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+numba==0.68.1
+trimesh==5.2.6
+rtree==1.4.1
+embreex==4.4.0.post1
+matplotlib==3.11.2
+# 아래는 필요할 때만 따로 설치
+# bpy==5.3.1                 FBX, blend 를 뽑을 때 (다른 가상환경에 설치하는 편이 안전함)
+# ncnn==1.0.20261020         model/irispaint.py 로 눈동자를 다시 그릴 때
