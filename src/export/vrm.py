@@ -162,7 +162,7 @@ gn=list(grp); springs=[]
 for k,js in chains.items():
     s0,s1,gr,dr,r,gs=SPR[fam(k)]; m=len(js)-1; js_=[dict(node=id[n],hitRadius=r,stiffness=round(s0+(s1-s0)*(i/max(m-1,1))**.7,3),gravityPower=gr,gravityDir=[0,-1,0],dragForce=dr) for i,n in enumerate(js)]; springs.append(dict(name=k,joints=js_,colliderGroups=[gn.index(q) for q in gs if q in gn]))
 for S in 'LR': springs.append(dict(name=f'breast_{S}',joints=[dict(node=id[f'breast_{S}'],hitRadius=.02,stiffness=1.15,gravityPower=0.,gravityDir=[0,-1,0],dragForce=.16),dict(node=id[f'breast_{S}_end'],hitRadius=.02,stiffness=1.15,gravityPower=0.,gravityDir=[0,-1,0],dragForce=.16)]))
-meta=dict(name='한서현',version='1.0',authors=['HanSeohyun'],licenseUrl='https://vrm.dev/licenses/1.0/',avatarPermission='onlyAuthor',allowExcessivelyViolentUsage=False,allowExcessivelySexualUsage=False,commercialUsage='personalNonProfit',allowPoliticalOrReligiousUsage=False,allowAntisocialOrHateUsage=False,creditNotation='required',allowRedistribution=False,modification='prohibited')
+meta=dict(name='한서현',version='1.0',authors=['youngbin201'],copyrightInformation='youngbin201',licenseUrl='https://vrm.dev/licenses/1.0/',avatarPermission='everyone',allowExcessivelyViolentUsage=True,allowExcessivelySexualUsage=True,commercialUsage='corporation',allowPoliticalOrReligiousUsage=False,allowAntisocialOrHateUsage=False,creditNotation='unnecessary',allowRedistribution=False,modification='allowModification')
 th='../export/build/thumb.png'
 if os.path.exists(th): g.j['images'].append(dict(name='thumbnail',mimeType='image/png',bufferView=g.view(open(th,'rb').read()))); meta['thumbnailImage']=len(g.j['images'])-1
 rm=lambda a,b:dict(inputMaxValue=a,outputScale=b)
