@@ -10,3 +10,6 @@
 - 고친 뒤에는 뷰어에서 정면, 반측면, 옆, 뒤, 아래에서 올려다본 얼굴과 걷기·앉기·팔 드는 동작을 옷 입은 상태와 속옷 상태 둘 다 확인합니다.
 - UV를 고쳤으면 `python ovl.py`, 동작을 고쳤으면 `python twistcheck.py`를 `src/model/`에서 돌립니다.
 - `preview/`의 사진은 모델을 고치면 다시 찍어야 합니다.
+- `export`를 다시 돌렸으면 `src/build.sh vrchat`도 돌려야 `booth/`의 VRChat용 패키지와 사진이 따라옵니다. VRChat용 모델은 삼각형 7만 개를 넘기지 않습니다.
+- 이용약관을 고치면 `export/TERMS.txt`(정본), `src/license/text/`의 일본어·영어 번역, `src/license/table.cjs`, `src/vrchat/booth/text/product.txt`의 요약, VRM의 허가 설정을 같이 맞춥니다.
+- 상품 사진과 의상 제작용 바디는 항상 옷(후드티와 반바지, 타이즈)을 입은 상태로만 만듭니다.

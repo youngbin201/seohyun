@@ -9,3 +9,4 @@ matplotlib==3.11.2
 # 아래는 필요할 때만 따로 설치
 # bpy==5.3.1                 FBX, blend 를 뽑을 때 (다른 가상환경에 설치하는 편이 안전함)
 # ncnn==1.0.20261020         model/irispaint.py 로 눈동자를 다시 그릴 때
+psd-tools==1.29.0

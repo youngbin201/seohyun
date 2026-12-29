@@ -35,6 +35,19 @@
 
 옷 벗기는 법, 표정 이름, 동작 목록, 물리 뼈, 유니티·언리얼 설정은 [export/README.txt](export/README.txt)에 있습니다.
 
+## VRChat과 BOOTH (`booth/`)
+
+VRChat용은 삼각형 62,307개로 줄인 별도 모델입니다. lilToon 머티리얼, 메뉴(후드티, 반바지, 표정 11개), 립싱크 15개, 시선, 눈 깜빡임, PhysBone을 유니티 에디터 스크립트가 자동으로 조립합니다. Quest는 지원하지 않습니다.
+
+| 파일 | 내용 |
+|---|---|
+| `HanSeohyun_Setup.unitypackage` | VRChat SDK와 lilToon이 있는 유니티 프로젝트에 넣고 `HanSeohyun > 1. 아바타 만들기`를 누르는 조립용 패키지. 배포용 패키지는 `HanSeohyun > 2. 배포용 패키지 내보내기`로 만듦 |
+| `올리는_순서.txt` | 유니티 확인부터 BOOTH 상품 등록까지의 순서 |
+| `상품글.txt`, `사진/` | 상품명, 태그, 설명글(일본어·한국어·영어), 상품 사진과 이용 조건 요약표 |
+| `VRChat/` | 받는 사람용 설명서와 의상 제작용 바디 (회색 타이즈를 입은 마네킹) |
+
+조립 스크립트는 VRChat SDK 3.10.1과 lilToon 2.4.1에 맞춰 컴파일까지만 확인했고, 유니티에서 실행해 보지는 못했습니다.
+
 ## 뷰어로 보기
 
 ```bash
@@ -48,11 +61,13 @@ cd viewer && python -m http.server 8000
 | 폴더 | 내용 |
 |---|---|
 | `export/` | 완성 모델, 텍스처, VRM용 동작, 사용 설명서, 이용약관 |
+| `booth/` | VRChat용 유니티 패키지와 BOOTH 상품 자료 |
 | `viewer/` | 웹 뷰어. `viewer/assets/`가 뷰어용 가벼운 모델 |
 | `preview/` | 미리보기 이미지 |
 | `src/model/` | 몸, 얼굴, 머리, 옷, 리깅, 동작을 만드는 소스와 그 재료 |
 | `src/export/` | 완성 파일(FBX, GLB, blend, VRM)을 뽑는 소스 |
-| `src/license/` | 이용 조건 요약표를 그리는 소스. 조건을 바꾸면 `node src/license/table.cjs`로 다시 그림 |
+| `src/vrchat/` | VRChat용 모델, 유니티 조립 스크립트, PSD, BOOTH 자료를 만드는 소스 |
+| `src/license/` | 이용 조건 요약표를 그리는 소스와 약관 번역. 조건을 바꾸면 `node src/license/table.cjs ko`(`ja`, `en`)로 다시 그림 |
 | `src/lib/` | 같이 쓰는 도구 (렌더러, 텍스처 굽기, 묶기) |
 | `src/data/`, `src/start/` | 원본 동작 데이터, 바탕 메시 |
 
@@ -65,7 +80,8 @@ pip install -r requirements.txt
 
 bash src/build.sh model     # 모델과 뷰어 데이터. 4코어에서 2분쯤
 bash src/build.sh export    # GLB, FBX, blend, VRM. 2분쯤
-bash src/build.sh           # 둘 다
+bash src/build.sh vrchat    # VRChat용 패키지, PSD, BOOTH 자료와 zip. export를 먼저 돌려야 함
+bash src/build.sh           # model과 export
 ```
 
 `bpy`를 다른 가상환경에 설치했다면 `PY=... BPY=...`로 파이썬 위치를 알려 줍니다.

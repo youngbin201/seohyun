@@ -15,6 +15,8 @@ src/concept/*
 src/out/
 src/export/build/*
 !src/export/build/thumb.png
+src/vrchat/build/
+src/vrchat/out/
 src/data/anims.pkl
 src/data/solid.pkl
 src/data/collider.*

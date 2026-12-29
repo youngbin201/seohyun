@@ -60,6 +60,7 @@ def mesh(g,obj,ps,mi,k8=True,tang=True):
     for p in ps:
         n_=np.asarray(p['N'],'f4'); n_=np.where(np.linalg.norm(n_,axis=1,keepdims=True)<.5,np.array([[0,0,1.]]),n_); A=dict(POSITION=g.add(p['V'],mm=True,target=34962),NORMAL=g.add(unit(n_),target=34962),**({} if not tang or p['mat'].startswith(('Face_P','Face_L')) else dict(TANGENT=g.add(p['tan'],target=34962))),TEXCOORD_0=g.add(p['uv'],target=34962),JOINTS_0=g.add(p['J'][:,:4],'<u2',34962),WEIGHTS_0=g.add(p['W'][:,:4],target=34962))
         if k8 and p['W'][:,4:].max()>0: A['JOINTS_1']=g.add(p['J'][:,4:],'<u2',34962); A['WEIGHTS_1']=g.add(p['W'][:,4:],target=34962)
+        if p.get('col') is not None: A['COLOR_0']=g.add(np.stack([p['col']]*3+[np.ones(len(p['V']))],1),target=34962)
         q=dict(attributes=A,indices=g.add(p['T'].reshape(-1),'<u2' if len(p['V'])<65535 else '<u4',34963),material=mi[p['mat']],mode=4)
         if names: q['targets']=[dict(POSITION=g.morph(p['morph'][k])) for k in names]
         pr.append(q)

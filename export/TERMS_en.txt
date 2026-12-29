@@ -1,0 +1,139 @@
+﻿Han Seohyun (HanSeohyun) 3D Model - Terms of Use
+Version 1.0 (December 2026)
+========================================================
+
+Rights holder   youngbin201
+Contact         Message through the BOOTH product page you downloaded this from
+
+TERMS_summary_en.png shows these terms as a table. If the table and this text
+differ, this text applies.
+This is a reference translation. The official terms are the Korean version
+(TERMS.txt).
+
+
+Article 1 (Definitions)
+--------------------------------------------------------
+1. "The Data" means the Han Seohyun 3D model files (VRM, FBX, GLB, blend, Unity
+   package), textures (including PSD), motions, and any part of them provided
+   with these terms. Third-party material listed in LICENSES.txt is covered by
+   its own license.
+2. "User" means a person or company that obtained the Data properly and uses it.
+3. "Adjusting" means changing the Data only as far as needed to use it without
+   problems, such as small weight or rig fixes, polygon reduction, or file
+   conversion.
+4. "Modifying" means changing the Data beyond adjusting, so that it looks
+   different from the original.
+5. "Redistribution" means making the Data available to others as files, whether
+   for free or for payment.
+
+
+Article 2 (What you may do)
+--------------------------------------------------------
+The rights holder grants the User a non-exclusive permission to use the Data as
+listed below. For any use not listed, please ask the rights holder first.
+
+[Who may use it]
+  A  Use by individuals                     Allowed (commercial and
+                                            non-commercial)
+  B  Use by companies                       Allowed (commercial and
+                                            non-commercial)
+
+[Uploading to online services]
+  C  Uploading to social platforms          Allowed
+  D  Uploading to online game platforms     Allowed
+  E  Letting others use it inside a         Allowed (including public
+     service                                avatars)
+
+[Sensitive expression]
+  F  Sexual expression                      Allowed
+  G  Violent expression                     Allowed
+  H  Political or religious activity        Ask first
+
+[Editing]
+  I  Adjusting                              Allowed
+  J  Modifying                              Allowed
+  K  Using it to modify other data          Allowed
+  L  Having others adjust or modify it      Allowed
+
+[Redistribution]
+  M  Redistributing or selling it unchanged Not allowed
+  N  Distributing or selling modified data  Not allowed
+
+[Use in works and products]
+  O  Videos, streams, broadcasts            Allowed
+  P  Publications and e-books               Allowed
+  Q  Merchandise and physical objects       Allowed
+  R  Games, apps and other software         Allowed
+
+[Derivative works] commercial and non-commercial distribution
+  S  Outfits made with its mesh or weights  Allowed
+  T  Outfits and textures newly made to
+     fit it                                 Allowed
+  U  Fan works about the character          Allowed
+
+[Other]
+  V  Credit                                 Optional
+  W  Transfer of rights and duties          Ask first
+
+
+Article 3 (Details)
+--------------------------------------------------------
+1. Under C, D, E and R, uploading or bundling the Data as far as a service or
+   game needs it to run is not treated as redistribution.
+2. S means you may include only the parts an outfit needs. Distributing the whole
+   Data or the whole body together with an outfit falls under M and N.
+3. Under L, you may hand the Data to the person doing the work. When the work is
+   done, please have them delete their copy.
+4. V means you do not have to name the rights holder. If you use material that
+   LICENSES.txt marks as requiring a notice (the default idle motion), follow
+   its conditions. The VRChat package contains no motions.
+5. The permission settings inside the VRM file have no "ask first" option, so H
+   is set to "not allowed" there. It is possible with the rights holder's
+   permission.
+
+
+Article 4 (What you may not do)
+--------------------------------------------------------
+Even for uses allowed in Article 2, the following are not permitted.
+1. Use in expression that discriminates against or promotes hatred of a person
+   or group
+2. Breaking the law or infringing the rights of others
+
+
+Article 5 (Rights)
+--------------------------------------------------------
+The copyright in the Data belongs to the rights holder, and these terms do not
+transfer it to the User. The rights in works the User makes with the Data belong
+to the User, except for the rights in the Data contained in them, which stay with
+the rights holder.
+
+
+Article 6 (No warranty)
+--------------------------------------------------------
+The Data is provided as is. The rights holder does not guarantee that it is fit
+for a particular purpose or free of errors, and is not liable for damage arising
+from its use, except in cases of intent or gross negligence.
+
+
+Article 7 (Breach)
+--------------------------------------------------------
+If the User breaks these terms, the permission ends. The User must then stop
+using the Data and delete all copies of it.
+
+
+Article 8 (Changes to these terms)
+--------------------------------------------------------
+The rights holder may change these terms. Users who obtained the Data before a
+change keep the terms that applied when they obtained it.
+
+
+Article 9 (Law and language)
+--------------------------------------------------------
+1. These terms are governed by the law of the Republic of Korea. The Korean court
+   with jurisdiction over the rights holder's address is the court of first
+   instance.
+2. The Korean text is the official version. Translations are for reference only.
+
+
+--------------------------------------------------------
+The structure of these terms is based on the VN3 License (https://www.vn3.org/).

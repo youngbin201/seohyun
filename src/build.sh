@@ -1,7 +1,8 @@
 #!/bin/bash
 # 사용법:  bash build.sh model    모델과 웹 뷰어 데이터 (viewer/assets)
 #          bash build.sh export   완성 파일 (export/: GLB, FBX, blend, VRM, vrma, 텍스처)
-#          bash build.sh          둘 다
+#          bash build.sh vrchat   VRChat용 패키지, 의상 제작용 바디, PSD, BOOTH 자료 (booth/, src/vrchat/out/)
+#          bash build.sh          model 과 export
 # PY = requirements.txt 를 설치한 파이썬,  BPY = bpy 5.3 을 설치한 파이썬
 set -u
 cd "$(dirname "$0")/model" || exit 1
@@ -36,5 +37,16 @@ export_files() {
   run vrm $PY $E/vrm.py & run blend $BPY $E/bl_build.py blend & run fbx $BPY $E/bl_build.py fbx & wait; rm -f ../../export/*.blend1; check
 }
 
-case "${1:-all}" in model) model;; export) export_files;; all) model; export_files;; *) sed -n 2,5p ../build.sh; exit 1;; esac
+vrchat() {
+  local V=../vrchat O=../vrchat/out; mkdir -p $O $V/build/pic
+  echo "10. VRChat용 모델"; run vrc_pose $PY ../export/vrm.py vrchat; run vrc_model $PY $V/model.py; run vrc_folds $PY $V/folds.py; run vrc_config $PY $V/config.py; run vrc_fitting $PY $V/fitting.py; check
+  run vrc_look $PY $V/look.py tpose,stand,phone,cheer,sit,salute,walk,hello,fist,apose,walkhappy,thumb,clap & run vrc_fbx $BPY $V/bl.py $V/build/vrc.pkl $O/HanSeohyun.fbx &
+  run vrc_fit_fbx $BPY $V/bl.py $V/build/fitting.pkl $O/HanSeohyun_FittingBody.fbx & run vrc_fit_blend $BPY $V/bl.py $V/build/fitting.pkl $O/HanSeohyun_FittingBody.blend &
+  for n in Hoodie Clothes Face Body Hair Parts; do run psd_$n $PY $V/psd.py $O/psd $n & done; wait; rm -f $O/*.blend1; check
+  echo "11. 사진, 약관 요약표, 묶기"; $PY $V/booth/shots.py $V/build; for n in hero:1600x1600 turn:800x1500 face:700x700 pose:1000x1500; do run shot_${n%:*} node $V/look.cjs $V/build/pic/ ${n#*:} $V/build/${n%:*}.json & done
+  for l in ko ja en; do run terms_$l node ../license/table.cjs $l & done; wait; check
+  run booth_page node $V/booth/page.cjs $V/build/pic $V/build/page; run vrc_pack $PY $V/pack.py; run booth_pack $PY $V/booth/pack.py $V/build/page $O/psd $O/zip; check
+}
+
+case "${1:-all}" in model) model;; export) export_files;; vrchat) vrchat;; all) model; export_files;; *) sed -n 2,6p ../build.sh; exit 1;; esac
 echo "끝 (${SECONDS}초)"

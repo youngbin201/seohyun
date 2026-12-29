@@ -1,0 +1,51 @@
+﻿한서현 BOOTH에 올리는 순서
+========================================================
+
+A. 유니티에서 배포용 패키지 만들기 (한 번만)
+--------------------------------------------------------
+1. VRChat Creator Companion(VCC)을 설치하고 실행   https://vrchat.com/home/download
+   유니티가 없으면 VCC가 맞는 버전을 설치하라고 알려 줌
+
+2. VCC에서 Create New Project > Avatars 를 골라 프로젝트를 만들고 Open Project
+
+3. lilToon 넣기   https://booth.pm/ja/items/3087170 에서 받아서
+   안에 든 .unitypackage 를 유니티 창으로 끌어다 놓고 Import
+
+4. HanSeohyun_Setup.unitypackage 를 유니티 창으로 끌어다 놓고 Import
+
+5. 유니티 맨 위 메뉴에서  HanSeohyun > 1. 아바타 만들기
+   "다 됐어!" 창이 뜨면 성공. 폴리곤 62,307 이라고 나오는지 확인
+
+6. 눈으로 확인
+   [ ] 분홍색으로 보이는 곳이 없는지
+   [ ] 얼굴, 머리, 후드티, 반바지가 상품 사진과 같은 모양인지
+
+7. VRChat SDK > Show Control Panel > Builder 에서 비공개(Private)로 업로드하고
+   VRChat 안에서 확인
+   [ ] 말할 때 입이 움직이는지, 눈을 깜빡이는지
+   [ ] 메뉴의 Hoodie, Shorts, Face 가 되는지
+   [ ] 옷을 끄면 속옷이 나오는지
+   [ ] 앉았을 때 후드 밑단이 이상하지 않은지
+   [ ] 머리와 끈이 자연스럽게 흔들리는지
+
+8. HanSeohyun > 2. 배포용 패키지 내보내기 를 눌러 HanSeohyun_v1.0.unitypackage 저장
+
+9. HanSeohyun_VRChat.zip 을 풀어서 UnityPackage 폴더에 8번 파일을 넣고,
+   안내 메모(.txt)는 지운 다음 HanSeohyun_VRChat 폴더를 다시 zip 으로 압축
+
+* HanSeohyun_Setup.unitypackage 는 아바타를 조립하는 도구라서 BOOTH 에는 올리지 않음
+* 중간에 멈추면 Console 창의 빨간 줄을 캡처해서 Claude 에게 보여 주기
+
+
+B. BOOTH 에 상품 등록 (화면의 이름은 조금 다를 수 있음)
+--------------------------------------------------------
+1. BOOTH 상품 관리에서 새 상품 등록 > 다운로드 상품
+2. 상품명, 카테고리, 태그, 가격, 설명글은 상품글.txt 에서 복사
+3. 사진은 사진 폴더의 파일을 번호 순서대로
+4. 다운로드 파일 세 개
+     HanSeohyun_VRChat.zip   A의 9번에서 다시 압축한 것
+     HanSeohyun_Model.zip
+     HanSeohyun_Terms.zip
+5. 비공개로 저장해서 미리 보기로 확인한 다음 공개
+
+* VRChat 안에서 직접 찍은 사진이 생기면 1번이나 2번 사진 자리에 같이 넣는 것이 좋음

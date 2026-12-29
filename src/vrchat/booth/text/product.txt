@@ -1,0 +1,177 @@
+[상품명]
+【無料 / 무료】 ハン・ソヒョン 한서현 HanSeohyun（VRChat想定 3Dモデル）
+
+[카테고리]
+3Dモデル > 3Dキャラクター
+
+[태그]
+VRChat
+VRC想定モデル
+3Dモデル
+3Dキャラクター
+オリジナル
+Unity
+VRM
+lilToon
+無料
+
+[가격]
+0
+
+[연령]
+전 연령
+
+[설명글]  아래 줄부터 끝까지 그대로 복사
+========================================================
+VRChatでの使用を想定したオリジナル3Dモデル「ハン・ソヒョン」です。無料で配布しています。
+VRChat 사용을 목적으로 만든 오리지널 3D 모델 '한서현'입니다. 무료로 배포합니다.
+"Han Seohyun", an original 3D model made for VRChat. Free to download.
+
+한국어 설명은 아래쪽에 있습니다. / English is at the bottom.
+
+
+■ 日本語 ■
+
+◆ キャラクター
+ハン・ソヒョン（한서현）、21歳の大学生です。身長は約160cmです。
+
+◆ ダウンロード
+・HanSeohyun_VRChat.zip … VRChat用（UnityPackage、PSD、衣装制作用ボディ、説明書）
+・HanSeohyun_Model.zip … VRM / FBX / GLB / blend、モーション25種（配信・ゲーム・動画用）
+・HanSeohyun_Terms.zip … 利用規約と一覧表（日本語・韓国語・英語）
+
+◆ 必要なもの
+・VRChat SDK - Avatars（VCCでアバタープロジェクトを作成）
+・lilToon　https://booth.pm/ja/items/3087170
+
+◆ 導入手順
+1. VCCでAvatarプロジェクトを作成
+2. lilToonをインポート
+3. HanSeohyun_VRChat.zip の UnityPackage をインポート
+4. Assets/HanSeohyun/HanSeohyun（プレハブ）をシーンに配置してアップロード
+※ 先にlilToonを入れないと、ピンク色で表示されることがあります。
+
+◆ 仕様
+・ポリゴン数 △62,307（下着を含む合計）
+・Skinned Mesh 7 / マテリアル 9スロット / PhysBone 8
+・シェーダー lilToon
+・リップシンク（Viseme 15）、視線追従、自動まばたき
+・表情 11種（メニュー、ハンドサイン）
+・パーカーとショートパンツを別々にオン・オフ（オフにすると綿の下着を表示）
+・貫通防止シェイプキー
+・MMDワールド用シェイプキー名
+・Write Defaults Off
+・PC専用（Quest / Android 非対応）
+
+◆ 利用規約（要約）
+・個人・法人とも、営利・非営利で利用できます
+・改変、配信、動画、ゲームへの組み込み、対応衣装の制作・販売ができます
+・クレジット表記は任意です
+・モデルデータの再配布と販売は、改変の有無を問わず禁止です
+・政治・宗教活動での利用は事前にお問い合わせください
+・ヘイト表現への利用は禁止です
+正確な内容は、同梱の利用規約をご確認ください。
+
+◆ お問い合わせ
+BOOTHのメッセージでお願いします。
+
+◆ 更新履歴
+v1.0　公開
+
+
+■ 한국어 ■
+
+◆ 캐릭터
+한서현, 21살 대학생입니다. 키는 약 160cm입니다.
+
+◆ 다운로드
+・HanSeohyun_VRChat.zip … VRChat용 (UnityPackage, PSD, 의상 제작용 바디, 설명서)
+・HanSeohyun_Model.zip … VRM / FBX / GLB / blend, 동작 25개 (방송, 게임, 영상용)
+・HanSeohyun_Terms.zip … 이용약관과 요약표 (한국어, 일본어, 영어)
+
+◆ 필요한 것
+・VRChat SDK - Avatars (VCC로 아바타 프로젝트 만들기)
+・lilToon　https://booth.pm/ja/items/3087170
+
+◆ 설치 순서
+1. VCC에서 Avatar 프로젝트 만들기
+2. lilToon 가져오기
+3. HanSeohyun_VRChat.zip 안의 UnityPackage 가져오기
+4. Assets/HanSeohyun/HanSeohyun 프리팹을 씬에 놓고 업로드
+※ lilToon을 먼저 넣지 않으면 분홍색으로 보일 수 있습니다.
+
+◆ 사양
+・폴리곤 △62,307 (속옷까지 전부 포함)
+・Skinned Mesh 7 / 머티리얼 9칸 / PhysBone 8
+・셰이더 lilToon
+・립싱크(비셈 15개), 시선 움직임, 자동 깜빡임
+・표정 11개 (메뉴, 손동작)
+・후드티와 반바지를 따로 켜고 끄기 (끄면 면 속옷이 나옴)
+・관통 방지 셰이프키
+・MMD 월드용 셰이프키 이름
+・Write Defaults Off
+・PC 전용 (Quest / Android 미지원)
+
+◆ 이용약관 (요약)
+・개인과 법인 모두 영리·비영리로 이용할 수 있습니다
+・개변, 방송, 영상, 게임에 넣기, 대응 의상 제작과 판매가 가능합니다
+・크레딧 표기는 자유입니다
+・모델 데이터의 재배포와 판매는 고친 것을 포함해 금지합니다
+・정치·종교 활동에 쓰려면 먼저 문의해 주세요
+・혐오 표현에 쓰는 것은 금지합니다
+정확한 내용은 함께 들어 있는 이용약관을 확인해 주세요.
+
+◆ 문의
+BOOTH 메시지로 보내 주세요.
+
+◆ 업데이트 기록
+v1.0　첫 배포
+
+
+■ English ■
+
+◆ Character
+Han Seohyun, a 21-year-old university student. About 160 cm tall.
+
+◆ Downloads
+・HanSeohyun_VRChat.zip … for VRChat (UnityPackage, PSD, body for making outfits, manual)
+・HanSeohyun_Model.zip … VRM / FBX / GLB / blend and 25 motions (streaming, games, videos)
+・HanSeohyun_Terms.zip … terms of use and summary tables (Korean, Japanese, English)
+
+◆ What you need
+・VRChat SDK - Avatars (create an avatar project with VCC)
+・lilToon　https://booth.pm/ja/items/3087170
+
+◆ How to install
+1. Create an Avatar project in VCC
+2. Import lilToon
+3. Import the UnityPackage from HanSeohyun_VRChat.zip
+4. Place the prefab Assets/HanSeohyun/HanSeohyun in the scene and upload
+* Without lilToon the avatar shows up pink, so import it first.
+
+◆ Specifications
+・62,307 triangles (everything included, underwear too)
+・7 skinned meshes / 9 material slots / 8 PhysBones
+・lilToon shader
+・Lip sync (15 visemes), eye look, automatic blinking
+・11 expressions (menu and hand gestures)
+・Hoodie and shorts can be turned off separately (plain cotton underwear appears)
+・Shape keys against clipping
+・Shape key names for MMD worlds
+・Write Defaults Off
+・PC only (Quest / Android not supported)
+
+◆ Terms (summary)
+・Personal and corporate use, commercial and non-commercial
+・Modifying, streaming, videos, use in games, making and selling compatible outfits
+・Credit is optional
+・Redistributing or selling the model data is forbidden, modified or not
+・Please ask first about political or religious use
+・Use in hate speech is forbidden
+See the enclosed terms for the exact conditions.
+
+◆ Contact
+Please send a message through BOOTH.
+
+◆ Update history
+v1.0　First release
