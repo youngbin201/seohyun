@@ -1,7 +1,7 @@
 """per-point extras of the render meshes: soft ambient occlusion for every outfit state, skin that is hidden under cloth, calm shading normals for the face"""
 import pickle,time,numpy as np
 from scipy.spatial import cKDTree
-import ao
+import ao,earmove
 unit=lambda v:v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-12)
 st=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,float)-a)/(b-a),0,1))
 def weld(V,T,q=1e-3):
@@ -28,7 +28,7 @@ def broad(V,N,T,w,s,r):
 def calm(m):
     """face normals for shading: the broad form only (sockets, nose and lips smoothed away), bent towards an egg, so that light runs over forehead, temple and cheek in one soft sweep; the neck keeps its own"""
     V,N,T=m['V'],m['N'],m['T']; x,y,z=abs(V[:,0]),V[:,1],V[:,2]; ar=np.linalg.norm(np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]),axis=1)/6; a=np.zeros(len(V)); [np.add.at(a,T[:,k],ar) for k in range(3)]
-    eye=np.hypot((x-4.2)/3.0,(y-144.4)/2.0); mo=np.hypot(x/2.6,(y-138.7)/1.4); no=np.hypot(x/1.7,(y-142.2)/2.4); ear=(x>7.)&(z<1.8)&(y>140)&(y<148.5); w=a*np.where(z>1,st(.8,1.25,eye)*st(.8,1.3,mo)*st(.7,1.35,no),1)*np.where(ear,.0,1.)+1e-7
+    eye=np.hypot((x-4.2)/3.0,(y-144.4)/2.0); mo=np.hypot(x/2.6,(y-138.7)/1.4); no=np.hypot(x/1.7,(y-142.2)/2.4); ear=(x>7.)&(z<1.8+earmove.D)&(y>140)&(y<148.5); w=a*np.where(z>1,st(.8,1.25,eye)*st(.8,1.3,mo)*st(.7,1.35,no),1)*np.where(ear,.0,1.)+1e-7
     neck=under(V,T,broad(V,N,T,w,.55,1.8)); Q=broad(V,N,T,w*(1.02-neck),2.0,6.2); front=st(-3.5,3.5,z)*(1-neck); e=unit((V-[0,146.2,-1.2])/np.array([8.4,12.6,10.4])**2); q=unit(Q*(1-.60*front[:,None])+e*.60*front[:,None]); f=np.maximum(front,.75*(1-neck)); return unit(N*(1-.97*f[:,None])+q*.97*f[:,None]),neck
 def hidden(m,cloth,far=30.,rays=64,edge=(4.0,7.0)):
     """0..1 how surely this skin is under the cloth, measured by rays and by the way to the nearest open spot; second value: how far it may shrink"""

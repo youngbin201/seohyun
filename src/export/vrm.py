@@ -19,13 +19,17 @@ def add(b):
     if b['helper']: return
     bone(n,b['parent'],n); FOLD[n]=n
 for b in M['bones']: add(b)
-CON={}
+CON={}; VRC='vrchat' in sys.argv      # python vrm.py vrchat: only data for ../vrchat, with the plainer helper bones that VRChat's own constraints can move for certain
 for S in 'LR':
     def helper(n,par,like,con): bone(f'{n}_{S}',f'{par}_{S}' if par!='hips' else 'hips',f'{like}_{S}'); CON[f'{n}_{S}']=(con[0],f'{con[1]}_{S}',con[2])
-    helper('upperArmSwing','shoulder','upperArm',('aim','lowerArm',1.)); helper('shoulderHalf','shoulder','upperArm',('rotation','upperArmSwing',.5)); helper('elbowHalf','upperArm','lowerArm',('rotation','lowerArm',.5)); helper('lowerArmTwist','lowerArm','lowerArm',('roll','hand',.62))
-    helper('thighSwing','hips','thigh',('aim','calf',1.)); helper('hipHalf','hips','thigh',('rotation','thighSwing',.5)); helper('kneeHalf','thigh','calf',('rotation','calf',.5)); helper('calfTwist','calf','calf',('roll','foot',.45))
-    helper('sleeve','shoulder','upperArm',('aim','lowerArm',1.)); helper('sleeveHalf','shoulder','upperArm',('rotation','sleeve',.5)); helper('sleeveLower','sleeve','lowerArm',('aim','hand',1.)); helper('sleeveElbow','sleeve','lowerArm',('rotation','sleeveLower',.5)); helper('sleeveCuff','sleeveLower','hand',('aim','middle1',.72))
-    FOLD.update({f'upperArm_{S}':f'upperArmSwing_{S}',f'upperArmTwist_{S}':f'upperArm_{S}',f'thigh_{S}':f'thighSwing_{S}',f'thighTwist_{S}':f'thigh_{S}'}); FOLD.update({f'{h}_{S}':f'{h}_{S}' for h in('shoulderHalf','elbowHalf','lowerArmTwist','hipHalf','kneeHalf','calfTwist','sleeve','sleeveHalf','sleeveLower','sleeveElbow','sleeveCuff')})
+    if not VRC:
+        helper('upperArmSwing','shoulder','upperArm',('aim','lowerArm',1.)); helper('shoulderHalf','shoulder','upperArm',('rotation','upperArmSwing',.5)); helper('elbowHalf','upperArm','lowerArm',('rotation','lowerArm',.5)); helper('lowerArmTwist','lowerArm','lowerArm',('roll','hand',.62))
+        helper('thighSwing','hips','thigh',('aim','calf',1.)); helper('hipHalf','hips','thigh',('rotation','thighSwing',.5)); helper('kneeHalf','thigh','calf',('rotation','calf',.5)); helper('calfTwist','calf','calf',('roll','foot',.45))
+        helper('sleeve','shoulder','upperArm',('aim','lowerArm',1.)); helper('sleeveHalf','shoulder','upperArm',('rotation','sleeve',.5)); helper('sleeveLower','sleeve','lowerArm',('aim','hand',1.)); helper('sleeveElbow','sleeve','lowerArm',('rotation','sleeveLower',.5)); helper('sleeveCuff','sleeveLower','hand',('aim','middle1',.72))
+        FOLD.update({f'upperArm_{S}':f'upperArmSwing_{S}',f'upperArmTwist_{S}':f'upperArm_{S}',f'thigh_{S}':f'thighSwing_{S}',f'thighTwist_{S}':f'thigh_{S}'}); FOLD.update({f'{h}_{S}':f'{h}_{S}' for h in('shoulderHalf','elbowHalf','lowerArmTwist','hipHalf','kneeHalf','calfTwist','sleeve','sleeveHalf','sleeveLower','sleeveElbow','sleeveCuff')})
+    else:
+        helper('shoulderHalf','shoulder','upperArm',('rotation','upperArm',.5)); helper('elbowHalf','upperArm','lowerArm',('rotation','lowerArm',.5)); helper('lowerArmTwist','lowerArm','lowerArm',('roll','hand',.55)); helper('hipHalf','hips','thigh',('rotation','thigh',.5)); helper('kneeHalf','thigh','calf',('rotation','calf',.5))
+        FOLD.update({f'{a}_{S}':f'{b}_{S}' for a,b in dict(upperArmTwist='upperArm',thighTwist='thigh',calfTwist='calf',sleeve='upperArm',sleeveHalf='shoulderHalf',sleeveLower='lowerArm',sleeveElbow='elbowHalf',sleeveCuff='hand').items()}); FOLD.update({f'{h}_{S}':f'{h}_{S}' for h in('shoulderHalf','elbowHalf','lowerArmTwist','hipHalf','kneeHalf')})
     e=B[f'breast_{S}']; bone(f'breast_{S}_end',f'breast_{S}',f'breast_{S}',e['pos']+e['O'][:,1]*.085)
 import re
 SH={}
@@ -68,8 +72,10 @@ def pose(loc,hips,rest=None):
 own={n:(bones[at[PAR[n]]]['O'].T if PAR[n] else I3)@bones[at[n]]['O'] for n in order}   # local turns in the A-pose the character was made in
 tp=next(a for a in M['anims'] if a['id']=='tpose'); q=full(tp['rot'],0); rest=dict(own); rest.update({n:qm(v) for n,v in q.items()}); like={'upperArmSwing':'upperArm','shoulderHalf':'upperArm','elbowHalf':'lowerArm','thighSwing':'thigh','hipHalf':'thigh','kneeHalf':'calf','sleeve':'upperArm','sleeveHalf':'upperArm','sleeveLower':'lowerArm','sleeveElbow':'lowerArm','sleeveCuff':'hand'}
 for S in 'LR':
-    for h,k in like.items(): rest[f'{h}_{S}']=rest[f'{k}_{S}']
-    for h in('lowerArmTwist','calfTwist'): rest[f'{h}_{S}']=I3
+    for h,k in like.items():
+        if f'{h}_{S}' in at: rest[f'{h}_{S}']=rest[f'{k}_{S}']
+    for h in('lowerArmTwist','calfTwist'):
+        if f'{h}_{S}' in at: rest[f'{h}_{S}']=I3
 hipT=tp['loc']['hips'][0]; RT,PT,_=pose({},hipT,rest); low=min(PT['foot_L'][1],PT['foot_R'][1]); RT0,PT0,_=pose(rest,hipT)
 print('constraints leave the T-pose alone:',max(np.abs(RT[n]-RT0[n]).max() for n in order).round(5))
 RA,PA,_=pose({n:own[n] for n in HUM},bones[at['hips']]['pos'],rest); names=order; ix={n:i for i,n in enumerate(names)}
@@ -162,6 +168,7 @@ gn=list(grp); springs=[]
 for k,js in chains.items():
     s0,s1,gr,dr,r,gs=SPR[fam(k)]; m=len(js)-1; js_=[dict(node=id[n],hitRadius=r,stiffness=round(s0+(s1-s0)*(i/max(m-1,1))**.7,3),gravityPower=gr,gravityDir=[0,-1,0],dragForce=dr) for i,n in enumerate(js)]; springs.append(dict(name=k,joints=js_,colliderGroups=[gn.index(q) for q in gs if q in gn]))
 for S in 'LR': springs.append(dict(name=f'breast_{S}',joints=[dict(node=id[f'breast_{S}'],hitRadius=.02,stiffness=1.15,gravityPower=0.,gravityDir=[0,-1,0],dragForce=.16),dict(node=id[f'breast_{S}_end'],hitRadius=.02,stiffness=1.15,gravityPower=0.,gravityDir=[0,-1,0],dragForce=.16)]))
+if VRC: pickle.dump(dict(names=names,parent=PAR,R=RT,P=PT,rest=rest,own=own,hipT=hipT,parts=parts,con=CON,hum=HUM,chains=chains,col=COL,eye=eye,toon=TOON),open('../export/build/tpose_vrc.pkl','wb')); sys.exit()
 meta=dict(name='한서현',version='1.0',authors=['youngbin201'],copyrightInformation='youngbin201',licenseUrl='https://vrm.dev/licenses/1.0/',avatarPermission='everyone',allowExcessivelyViolentUsage=True,allowExcessivelySexualUsage=True,commercialUsage='corporation',allowPoliticalOrReligiousUsage=False,allowAntisocialOrHateUsage=False,creditNotation='unnecessary',allowRedistribution=False,modification='allowModification')
 th='../export/build/thumb.png'
 if os.path.exists(th): g.j['images'].append(dict(name='thumbnail',mimeType='image/png',bufferView=g.view(open(th,'rb').read()))); meta['thumbnailImage']=len(g.j['images'])-1

@@ -1,7 +1,7 @@
 """the skin as it is exported: face and body meshes on the smooth surface, with finer triangles only where the outline would look angular (right half mirrored)"""
 from tools import *; import pickle; from mesh2 import *
 from scipy.spatial import cKDTree
-from relief import Collar
+from relief import Collar; import earmove
 def limit(X,Q,up=2):
     """vertices moved to the smooth surface, with its normals"""
     n=len(X); V=X; q=Q
@@ -38,7 +38,7 @@ def refine(S,v,quads,faces,uv,want):
     return np.array(v),np.array(uv),np.array(out)
 def want(A,B,M,md):
     err=np.linalg.norm(M-(A+B)/2,axis=-1); x,y,z=abs(M[...,0]),M[...,1],M[...,2]; ln=np.linalg.norm(A-B,axis=-1); hd=y>134.2
-    line=np.interp(x,[0,3.4,5.0,6.2,7.0,7.8,8.6],[154.0,154.0,152.6,150.8,149.4,148.4,147.6]); bare=hd&(y<line-.3)&(z>-3.5); ear=(x>7.6)&(z<1.8); col=(y>125.5)&(y<134.2)&(x<12.5)&(z>-3.2); return np.where(hd,bare&(err>np.where((x<3.4)&(y<137.4)&(z>4.),.007,np.where(ear,.018,.026))),err>np.where(col,.022,.10))   # collar bones: finer, they are small forms
+    line=np.interp(x,[0,3.4,5.0,6.2,7.0,7.8,8.6],[154.0,154.0,152.6,150.8,149.4,148.4,147.6]); bare=hd&(y<line-.3)&(z>-3.5); ear=(x>7.4)&(z<1.8+earmove.D); col=(y>125.5)&(y<134.2)&(x<12.5)&(z>-3.2); return np.where(hd,bare&(err>np.where((x<3.4)&(y<137.4)&(z>4.),.007,np.where(ear,.018,.026))),err>np.where(col,.022,.10))   # collar bones: finer, they are small forms
 def build(X=None):
     G=pickle.load(open('skin3.pkl','rb')); G=dict(G,X=G['X'] if X is None else X); W=pickle.load(open('rig2.pkl','rb'))['W']; U=pickle.load(open('skinuv2.pkl','rb'))['charts']; S=Skin(G); W2=np.maximum(np.asarray(S.op@W),0); W2/=W2.sum(1,keepdims=True); W2[:S.n]=W; out={}
     for part in ('face','body'):

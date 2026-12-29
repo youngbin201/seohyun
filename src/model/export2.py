@@ -1,7 +1,7 @@
 """writes the whole character as one compact glTF binary (metres, Y up, facing +Z) and the side data the viewer needs"""
 import pickle,json,os,sys,time,numpy as np
 from glb2 import *; from body import BONES; from helpers import HALF,HPAR,HPOS,split,SLEEVE,SPAR,SPOS,sleeve_split
-from extras2 import load,st; from bustw import rebreast
+import earmove; from extras2 import load,st; from bustw import rebreast
 R2=pickle.load(open('rig2.pkl','rb'))
 HAND=('thumb','index','middle','ring','pinky')
 def cordpath(q,n=7):
@@ -73,7 +73,7 @@ def export(path,anims=None):
                 aw=split(m['W'])[:,[q for q,b in enumerate(BONES+HALF) if b.startswith(('upperArm','lowerArm'))]].sum(1); up=np.array([-15.74,16.05,-2.25])/22.59; deep=(aw>.55)&(((np.abs(m['V']*[1,0,0])+m['V']*[0,1,1]-[40.26,90.6,.88])@up)>4.)&(c[:,0]>.3); c[deep,0]=1; c[deep,1]=9.
             fing=split(m['W'])[:,[q for q,b in enumerate(BONES+HALF) if b.startswith(HAND) or b.startswith('toes')]].sum(1) if k=='body' else np.zeros(n); x_,z_=abs(m['V'][:,0]),m['V'][:,2]
             line=np.stack([1-.5*np.clip(fing,0,1),np.ones(n),0*y,0*y],1)
-            if k=='face': ow=st(1.0,1.22,np.hypot((x_-4.35)/2.75,(y-144.4)/2.05))*st(.02,.22,np.hypot(np.maximum(abs(x_)-1.5,0),y-138.8)); ear=st(7.6,8.4,x_)*st(1.8,.6,z_)*st(139.5,140.5,y)*st(149.5,148.5,y); line=np.stack([np.where(z_>1,ow,1.),X[k]['neck'],ear*.8,0*y],1)
+            if k=='face': ow=st(1.0,1.22,np.hypot((x_-4.35)/2.75,(y-144.4)/2.05))*st(.02,.22,np.hypot(np.maximum(abs(x_)-1.5,0),y-138.8)); ear=st(7.6,8.4,x_)*st(1.8+earmove.D,.6+earmove.D,z_)*st(139.5,140.5,y)*st(149.5,148.5,y); line=np.stack([np.where(z_>1,ow,1.),X[k]['neck'],ear*.8,0*y],1)
             A['_LINE']=G.u8(line)
             hid=np.stack([(c[:,0]>.93)*(c[:,1]>4.5),(c[:,2]>.93)*(c[:,3]>3.) if k=='body' else 0*y,st(.80,.97,c[:,0])*st(.6,3.5,c[:,1]),st(.80,.97,c[:,2])*st(.4,2.,c[:,3]) if k=='body' else 0*y],1); 
             if k=='body': q=(x_<3.4)&(y>76.9)&(y<84); hid[q,1]=hid[q,3]=1   # between the legs of the shorts
