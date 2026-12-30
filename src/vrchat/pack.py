@@ -7,7 +7,7 @@ for n in('face','body','hair','hoodie','inner','faceparts'):
     for k in('albedo','normal'):
         if os.path.exists(f'{E}textures/{n}_{k}.png'): put(f'Textures/{n}_{k}.png',f'{E}textures/{n}_{k}.png')
 for f in sorted(glob.glob(V+'unity/Icons/*.png')): put('Menu/Icons/'+os.path.basename(f),f)
-for f in('HanSeohyunSetup.cs','setup.json'): put('Editor/'+f,V+'unity/Editor/'+f)
+for f in('HanSeohyunSetup.cs','HanSeohyunCheck.cs','setup.json'): put('Editor/'+f,V+'unity/Editor/'+f)
 for f in('LICENSES.txt','TERMS.txt','TERMS_ja.txt','TERMS_en.txt'): put(f,E+f)
 guid=lambda p:hashlib.md5(('HanSeohyun:'+p).encode()).hexdigest(); dirs=sorted({'/'.join(p.split('/')[:i]) for p in items for i in range(2,len(p.split('/')))})
 out=V+'out/HanSeohyun_Setup.unitypackage'

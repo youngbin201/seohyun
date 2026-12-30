@@ -38,14 +38,15 @@ export_files() {
 }
 
 vrchat() {
-  local V=../vrchat O=../vrchat/out; mkdir -p $O $V/build/pic
+  local V=../vrchat O=../vrchat/out; mkdir -p $O $V/build/pic $V/build/ref
   echo "10. VRChat용 모델"; run vrc_pose $PY ../export/vrm.py vrchat; run vrc_model $PY $V/model.py; run vrc_folds $PY $V/folds.py; run vrc_config $PY $V/config.py; run vrc_fitting $PY $V/fitting.py; check
   run vrc_look $PY $V/look.py tpose,stand,phone,cheer,sit,salute,walk,hello,fist,apose,walkhappy,thumb,clap & run vrc_fbx $BPY $V/bl.py $V/build/vrc.pkl $O/HanSeohyun.fbx &
   run vrc_fit_fbx $BPY $V/bl.py $V/build/fitting.pkl $O/HanSeohyun_FittingBody.fbx & run vrc_fit_blend $BPY $V/bl.py $V/build/fitting.pkl $O/HanSeohyun_FittingBody.blend &
   for n in Hoodie Clothes Face Body Hair Parts; do run psd_$n $PY $V/psd.py $O/psd $n & done; wait; rm -f $O/*.blend1; check
   echo "11. 사진, 약관 요약표, 묶기"; $PY $V/booth/shots.py $V/build; for n in hero:1600x1600 turn:800x1500 face:700x700 pose:1000x1500; do run shot_${n%:*} node $V/look.cjs $V/build/pic/ ${n#*:} $V/build/${n%:*}.json & done
+  for n in ref1:1000x1000 ref2:800x800; do run shot_${n%:*} node $V/look.cjs $V/build/ref/ ${n#*:} $V/build/${n%:*}.json & done
   for l in ko ja en; do run terms_$l node ../license/table.cjs $l & done; wait; check
-  run booth_page node $V/booth/page.cjs $V/build/pic $V/build/page; run vrc_pack $PY $V/pack.py; run booth_pack $PY $V/booth/pack.py $V/build/page $O/psd $O/zip; check
+  run booth_page node $V/booth/page.cjs $V/build/pic $V/build/page; run vrc_pack $PY $V/pack.py; run booth_pack $PY $V/booth/pack.py $V/build/page $O/psd $O/zip; run kit $PY $V/kit/kit.py ../../booth/사진 $O/zip $V/build/ref $O/HanSeohyun_Kit.zip; check
 }
 
 case "${1:-all}" in model) model;; export) export_files;; vrchat) vrchat;; all) model; export_files;; *) sed -n 2,6p ../build.sh; exit 1;; esac

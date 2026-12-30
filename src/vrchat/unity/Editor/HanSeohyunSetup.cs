@@ -53,28 +53,35 @@ namespace HanSeohyun
 #if !VRC_SDK_VRCSDK3
         [MenuItem("HanSeohyun/1. 아바타 만들기")]
         static void NeedSdk() => EditorUtility.DisplayDialog(Title, "VRChat SDK (Avatars)가 이 프로젝트에 없어.\n\nVRChat Creator Companion에서 Avatar 프로젝트를 만든 다음 다시 가져와 줘.", "확인");
+        public static void BuildBatch() => throw new Exception("VRChat SDK (Avatars) is not in this project.");
 #else
         [MenuItem("HanSeohyun/1. 아바타 만들기")]
         static void Build()
         {
             if (File.Exists(PrefabPath) && !EditorUtility.DisplayDialog(Title, "이미 만든 아바타가 있어. 다시 만들면 머티리얼과 프리팹에서 직접 고친 값이 처음 값으로 돌아가.\n\n다시 만들까?", "다시 만들기", "취소")) return;
-            try
-            {
-                D = JsonUtility.FromJson<Data>(File.ReadAllText(Home + "/Editor/setup.json"));
-                if (Shader.Find("lilToon") == null) Fail("lilToon 셰이더가 없어. Creator Companion이나 lilToon 배포 페이지에서 lilToon을 먼저 설치해 줘.");
-                foreach (var f in new[] { "Materials", "Animation", "Menu" }) Folder(Home + "/" + f);
-                Step("텍스처", .1f); Textures();
-                Step("머티리얼", .25f); var mats = Materials();
-                Step("모델", .4f); Model(mats);
-                Step("표정과 메뉴", .65f); var fx = Fx(); var prm = Parameters(); var menu = Menu(prm);
-                Step("프리팹", .85f); var log = Prefab(fx, prm, menu);
-                AssetDatabase.SaveAssets(); Debug.Log("[한서현] " + log);
-                EditorUtility.DisplayDialog(Title, "다 됐어!\n\n" + log + "\n\n씬에 있는 HanSeohyun을 고른 다음, VRChat SDK 창에서 업로드하면 돼.", "확인");
-            }
+            try { var log = BuildAll(); EditorUtility.DisplayDialog(Title, "다 됐어!\n\n" + log + "\n\n씬에 있는 HanSeohyun을 고른 다음, VRChat SDK 창에서 업로드하면 돼.", "확인"); }
             catch (Exception e) { Debug.LogException(e); EditorUtility.DisplayDialog(Title, "만드는 중에 멈췄어.\n\n" + e.Message + "\n\nConsole 창의 빨간 줄을 캡처해 두면 원인을 찾을 수 있어.", "확인"); }
             finally { EditorUtility.ClearProgressBar(); }
         }
-        static void Step(string what, float at) => EditorUtility.DisplayProgressBar(Title, what + " 준비 중…", at);
+        // 창을 띄우지 않고 명령어로 돌릴 때:  Unity -batchmode -quit -projectPath ... -executeMethod HanSeohyun.HanSeohyunSetup.BuildBatch   (실패하면 종료 코드가 0이 아님)
+        public static void BuildBatch()
+        {
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.DefaultGameObjects, UnityEditor.SceneManagement.NewSceneMode.Single);
+            Debug.Log("[HanSeohyun] BUILD OK  " + BuildAll()); UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene, "Assets/HanSeohyun_Scene.unity");
+        }
+        static string BuildAll()
+        {
+            D = JsonUtility.FromJson<Data>(File.ReadAllText(Home + "/Editor/setup.json"));
+            if (Shader.Find("lilToon") == null) Fail("lilToon 셰이더가 없어. Creator Companion이나 lilToon 배포 페이지에서 lilToon을 먼저 설치해 줘.");
+            foreach (var f in new[] { "Materials", "Animation", "Menu" }) Folder(Home + "/" + f);
+            Step("텍스처", .1f); Textures();
+            Step("머티리얼", .25f); var mats = Materials();
+            Step("모델", .4f); Model(mats);
+            Step("표정과 메뉴", .65f); var fx = Fx(); var prm = Parameters(); var menu = Menu(prm);
+            Step("프리팹", .85f); var log = Prefab(fx, prm, menu);
+            AssetDatabase.SaveAssets(); Debug.Log("[한서현] " + log); return log;
+        }
+        static void Step(string what, float at) { if (!Application.isBatchMode) EditorUtility.DisplayProgressBar(Title, what + " 준비 중…", at); }
 
         // ---------------------------------------------------------------- 텍스처
         static void Textures()
@@ -272,8 +279,18 @@ namespace HanSeohyun
         {
             if (!File.Exists(PrefabPath)) { EditorUtility.DisplayDialog(Title, "먼저 '1. 아바타 만들기'를 눌러 줘.", "확인"); return; }
             var data = JsonUtility.FromJson<Data>(File.ReadAllText(Home + "/Editor/setup.json")); var file = EditorUtility.SaveFilePanel("배포용 패키지", "", "HanSeohyun_v" + data.version, "unitypackage"); if (string.IsNullOrEmpty(file)) return;
+            ExportTo(file); EditorUtility.RevealInFinder(file);
+        }
+        // -executeMethod HanSeohyun.HanSeohyunSetup.ExportBatch -hanOut <만들 .unitypackage 경로>
+        public static void ExportBatch()
+        {
+            var a = Environment.GetCommandLineArgs(); int k = Array.IndexOf(a, "-hanOut"); if (k < 0 || k + 1 >= a.Length) Fail("-hanOut <file> is missing."); if (!File.Exists(PrefabPath)) Fail("Run BuildBatch first: " + PrefabPath + " does not exist.");
+            ExportTo(a[k + 1]); Debug.Log("[HanSeohyun] EXPORT OK  " + a[k + 1]);
+        }
+        static void ExportTo(string file)
+        {
             AssetDatabase.SaveAssets(); var list = AssetDatabase.FindAssets("", new[] { Home }).Select(AssetDatabase.GUIDToAssetPath).Distinct().Where(p => !p.StartsWith(Home + "/Editor") && !AssetDatabase.IsValidFolder(p)).ToArray();
-            AssetDatabase.ExportPackage(list, file, ExportPackageOptions.Default); EditorUtility.RevealInFinder(file); Debug.Log("[한서현] 배포용 패키지: " + list.Length + "개 파일 -> " + file);
+            AssetDatabase.ExportPackage(list, file, ExportPackageOptions.Default); Debug.Log("[한서현] 배포용 패키지: " + list.Length + "개 파일 -> " + file);
         }
     }
 }
