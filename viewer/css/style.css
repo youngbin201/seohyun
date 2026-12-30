@@ -87,6 +87,12 @@ textarea:focus { border-color: var(--hot); outline: 0; }
 .go:hover { filter: brightness(1.06); }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 8px; }
 .plain { min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--field); font-weight: 500; font-size: 15px; }
+.go.off { background: var(--field); color: var(--ink); }
+#f-cam { display: grid; }
+.live { display: grid; gap: 10px; margin-top: 10px; } .live[hidden] { display: none; }
+#c-view { width: 100%; height: auto; display: block; border-radius: 14px; background: var(--field); }
+select { width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--field); color: var(--ink); font: inherit; font-size: 16px; } select[hidden] { display: none; }
+#quick #q-cam:hover { color: inherit; } .filming #quick #q-cam { background: var(--hot); color: var(--on-hot); }
 .lines { display: grid; gap: 6px; }
 .lines button { min-height: 44px; padding: 9px 14px; border: 0; border-radius: 12px; background: var(--field); text-align: left; font-size: 15px; line-height: 1.35; }
 .lines button:hover { box-shadow: inset 0 0 0 2px var(--line); }
@@ -117,7 +123,7 @@ dd { text-align: right; font-variant-numeric: tabular-nums; }
 .closed #panel { transform: translateX(calc(100% + 24px)); visibility: hidden; transition: transform .32s cubic-bezier(.3, .8, .3, 1), visibility 0s .32s; }
 @media (max-width: 860px) { #panel { width: 304px; } #pages { padding-inline: 14px; } .chips label, .chips button { padding-inline: 1px; font-size: 14px; } }
 
-@media (max-height: 480px) { #say { bottom: 20px; padding: 0 12px 0 196px; } }
+@media (max-height: 480px) { #say { bottom: 20px; padding: 0 12px 0 252px; } }
 
 /* phone and tall narrow windows: the panel becomes a sheet at the bottom */
 @media (max-width: 619px), (max-aspect-ratio: 4/5) {

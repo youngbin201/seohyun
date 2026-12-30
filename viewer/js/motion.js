@@ -40,7 +40,13 @@ export class Motion {
     const br = this.breath.to(g === 'check' ? 0 : 1, dt), s = Math.sin(T * 1.55) * br, X = v1.set(1, 0, 0); this.turn('chest', q1.setFromAxisAngle(X, -.010 * s)); this.turn('upperChest', q1.setFromAxisAngle(X, -.010 * s)); this.turn('neck', q1.setFromAxisAngle(X, .016 * s));
     for (const S of ['L', 'R']) this.turn('shoulder' + S, q1.setFromAxisAngle(v1.set(0, 0, 1), (S === 'L' ? 1 : -1) * .016 * (s + 1) * br));
     const talk = this.talkW.to(face?.talk ? 1 : 0, dt); if (talk > .01) { const n = a => Math.sin(T * a) * Math.sin(T * a * .37 + 1.3); q1.setFromEuler(new THREE.Euler((.045 * n(3.1) + .05 * (face.jaw || 0) * .6) * talk, .06 * n(1.7) * talk, .05 * n(1.23) * talk)); this.turn('head', q1); }
-    this.tuck(dt); this.look(dt, cam, face, g); this.sleeves(); this.hem(); this.softBody(dt); her.scene.updateMatrixWorld(true); this.floor(dt); this.simulate(dt); this.write();
+    this.lean(); this.tuck(dt); this.look(dt, cam, face, g); this.sleeves(); this.hem(); this.softBody(dt); her.scene.updateMatrixWorld(true); this.floor(dt); this.simulate(dt); this.write();
+  }
+
+  /** a person before the camera (follow.js) leads the upper body: it leans to where they sit, comes closer with them and takes a share of every turn of the head */
+  lean() {
+    const L = this.live, k = L?.k ?? 0; if (k < .001) return; const side = clamp(L.x * .010, -.20, .20) * k + L.roll * .12 * k, front = clamp(L.z * .009, -.09, .15) * k, yaw = L.yaw * .20 * k;
+    for (const [n, w] of [['spine', .40], ['chest', .35], ['upperChest', .25]]) { this.turn(n, q1.setFromAxisAngle(v1.set(0, 0, 1), -side * w)); this.turn(n, q1.setFromAxisAngle(v1.set(1, 0, 0), front * w)); this.turn(n, q1.setFromAxisAngle(v1.set(0, 1, 0), yaw * w)); }
   }
 
   /** the clips hold the arms a little away from the body; hanging arms come closer, as in a relaxed stance. Arms that are raised or bent stay as they are */
@@ -59,8 +65,9 @@ export class Motion {
     C.getWorldQuaternion(q2).invert(); H.getWorldPosition(v2); const hq = H.getWorldQuaternion(new THREE.Quaternion()); v2.add(v3.set(0, .062, .05).applyQuaternion(hq));
     const ang = v => [Math.atan2(v.x, v.z), Math.atan2(v.y, Math.hypot(v.x, v.z))]; const f = ang(v3.set(0, 0, 1).applyQuaternion(hq).applyQuaternion(q2)); let dy = 0, dp = 0;
     if (cam) { const t = ang(v1.copy(cam.position).sub(v2).applyQuaternion(q2)), back = 1 - clamp((Math.abs(t[0]) - 1.5) / .7, 0, 1); dy = (clamp(t[0], -1.0, 1.0) - f[0]) * w * back; dp = (clamp(t[1], -.55, .50) - f[1]) * w * back * .85; }
-    dy = this.yaw.to(clamp(dy, -.95, .95), dt); dp = this.pitch.to(clamp(dp, -.6, .6), dt); C.getWorldQuaternion(q3); const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q3);
+    dy = this.yaw.to(clamp(dy, -.95, .95), dt); dp = this.pitch.to(clamp(dp, -.6, .6), dt); const L = this.live, lead = L?.k ?? 0; if (lead) { const t = ang(v3.set(0, 0, 1).applyQuaternion(hq)); dy = dy * (1 - lead) + clamp(L.yaw - t[0], -1.1, 1.1) * lead; dp = dp * (1 - lead) + clamp(L.pitch - t[1], -.75, .75) * lead; } C.getWorldQuaternion(q3); const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q3);
     for (const [n, k] of [['neck', .42], ['head', .58]]) { this.turn(n, q1.setFromAxisAngle(up, dy * k)); v3.set(1, 0, 0).applyQuaternion(H.getWorldQuaternion(new THREE.Quaternion())); this.turn(n, q1.setFromAxisAngle(v3, -dp * k)); }
+    if (lead) { const x = v3.set(1, 0, 0).applyQuaternion(H.getWorldQuaternion(new THREE.Quaternion())).y, d = (L.roll + Math.asin(clamp(x, -1, 1))) * lead; for (const [n, k] of [['neck', .4], ['head', .6]]) { const z = new THREE.Vector3(0, 0, 1).applyQuaternion(H.getWorldQuaternion(new THREE.Quaternion())); this.turn(n, q1.setFromAxisAngle(z, -d * k)); } }
     if (face) { let e = [0, 0]; if (cam && we > .02) { H.getWorldQuaternion(q2).invert(); const t = ang(v1.copy(cam.position).sub(v2).applyQuaternion(q2)), in_ = 1 - clamp((Math.abs(t[0]) - .75) / .5, 0, 1); e = [clamp(t[0] / .52, -1, 1) * in_, clamp(t[1] / .42, -1, 1) * in_]; const k = Math.min(1, we * 1.6); e = [e[0] * k, e[1] * k]; } face.lookGoal = e; }
   }
 

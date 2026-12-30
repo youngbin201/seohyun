@@ -6,6 +6,7 @@ import { Pipeline } from './pipeline.js';
 import { Character } from './character.js';
 import { Face } from './face.js';
 import { Motion } from './motion.js';
+import { Follow } from './follow.js';
 import { Stage } from './stage.js';
 import { Overlay } from './overlay.js';
 import { mountUI, progress, failed } from './ui.js';
@@ -18,7 +19,7 @@ window.app = app;
 /** views[name] = [what she is framed by, azimuth, elevation, visible height in metres] */
 export const VIEWS = {
   full: { label: '전신', at: 'body', az: 0, el: 3, h: 1.86 }, bust: { label: '상반신', at: 'chest', az: 0, el: 2, h: .86 }, face: { label: '얼굴', at: 'face', az: 0, el: 0, h: .40 }, half: { label: '반측면', at: 'face', az: 38, el: 2, h: .42 },
-  side: { label: '옆모습', at: 'face', az: 90, el: 0, h: .44 }, back: { label: '뒷모습', at: 'body', az: 180, el: 4, h: 1.86 }, low: { label: '아래에서', at: 'face', az: 18, el: -30, h: .44 }, high: { label: '위에서', at: 'face', az: -22, el: 36, h: .46 },
+  side: { label: '옆모습', at: 'face', az: 90, el: 0, h: .44 }, back: { label: '뒷모습', at: 'body', az: 180, el: 4, h: 1.86 }, live: { at: 'live', az: 0, el: 1, h: .68 }, low: { label: '아래에서', at: 'face', az: 18, el: -30, h: .44 }, high: { label: '위에서', at: 'face', az: -22, el: 36, h: .46 },
 };
 
 app.VIEWS = VIEWS;
@@ -44,7 +45,7 @@ function adapt(ms) {
 
 // ------------------------------------------------------------------ camera
 const bone = n => new THREE.Vector3().setFromMatrixPosition(app.her.bones[n].matrixWorld);
-function focus(at) { const seated = app.motion.info[app.motion.id]?.seat; if (at === 'face') { const m = app.her.bones.head.matrixWorld; return new THREE.Vector3(0, .062, .022).applyMatrix4(m); } if (at === 'chest') return bone('upperChest').setX(bone('upperChest').x * .5).add(new THREE.Vector3(0, .045, 0)); const top = bone('head').y + .19; return new THREE.Vector3(0, top / 2 + .005, seated ? .12 : 0); }
+function focus(at) { const seated = app.motion.info[app.motion.id]?.seat; if (at === 'face') { const m = app.her.bones.head.matrixWorld; return new THREE.Vector3(0, .062, .022).applyMatrix4(m); } if (at === 'live') { const c = bone('upperChest'); return c.set(c.x * .3, c.y + .135, c.z * .3); } if (at === 'chest') return bone('upperChest').setX(bone('upperChest').x * .5).add(new THREE.Vector3(0, .045, 0)); const top = bone('head').y + .19; return new THREE.Vector3(0, top / 2 + .005, seated ? .12 : 0); }
 app.view = (name, time = .9, at = null) => {
   const v = VIEWS[name]; if (!v) return; app.viewName = name; const f = app.goal ?? app.free, seated = app.motion.info[app.motion.id]?.seat, H = v.at === 'body' && seated ? 1.45 : v.h, W = v.at === 'body' ? .98 : H * .92, k = Math.tan(FOV / 2 * rad), a = innerWidth * f.w / (innerHeight * f.h); app.flyTo(at || focus(v.at), v.az, v.el, Math.max(H / 2 / k, W / 2 / (k * a)), time);
 };
@@ -93,9 +94,9 @@ app.frame = (dt = 0) => {
 async function start(saved) {
   try { build(); } catch (e) { console.error(e); return failed('이 브라우저에서 3D 화면(WebGL2)을 켤 수 없어요. 최신 크롬이나 사파리로 열어 주세요.'); }
   try { await app.her.load('assets/', progress); } catch (e) { console.error(e); return failed('캐릭터 파일을 불러오지 못했어요. 연결을 확인하고 새로고침해 주세요.'); }
-  const { her, scene } = app; her.attach(scene); app.face = new Face(her); app.motion = new Motion(her); app.stage = new Stage(scene, her); app.overlay = new Overlay(scene, her, app.motion); app.motion.play('idle', 0); app.size(); addEventListener('resize', () => { app.size(); app.refit?.(); });
+  const { her, scene } = app; her.attach(scene); app.face = new Face(her); app.motion = new Motion(her); app.stage = new Stage(scene, her); app.overlay = new Overlay(scene, her, app.motion); app.follow = new Follow(); app.face.live = app.motion.live = app.follow.live; app.motion.play('idle', 0); app.size(); addEventListener('resize', () => { app.size(); app.refit?.(); });
   if (still) { app.face.autoBlink = false; app.shot(0, 1.2, 0, 0, 0, 2.6); app.face.update(1); app.step(.1); document.body.classList.add('still'); app.ready = true; return; }
   app.orbit.set(new THREE.Vector3(0, .84, 0), 0, .02, 5); app.step(.1); mountUI(app, saved || {}); app.lens = lens; let last = performance.now(); app.ready = true; canvas.dispatchEvent(new Event('ready'));
-  (function loop(now) { requestAnimationFrame(loop); const ms = now - last; last = now; const dt = clamp(ms / 1000, 0, .05); app.tick?.(dt); camera(dt); lens(); app.simulate(dt); app.frame(dt); if (!document.hidden) adapt(ms); })(last);
+  (function loop(now) { requestAnimationFrame(loop); const ms = now - last; last = now; const dt = clamp(ms / 1000, 0, .05); app.tick?.(dt); app.follow.update(dt); camera(dt); lens(); app.simulate(dt); app.frame(dt); if (!document.hidden) adapt(ms); })(last);
 }
 start({});

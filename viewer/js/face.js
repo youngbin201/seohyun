@@ -40,27 +40,29 @@ export function speechKeys(text, rate = 1) {
 
 export class Face {
   constructor(her) {
-    this.her = her; this.meshes = [her.parts.face, her.parts.lines, her.parts.mouth, her.parts.eyes]; this.cur = {}; this.goal = {}; this.manual = {}; this.blush = 0; this.blushGoal = 0; this.pupil = 1; this.pupilGoal = 1; this.talk = null; this.blinkT = 1.5; this.blinkP = -1; this.look = [0, 0]; this.lookGoal = [0, 0]; this.lookBias = [0, 0]; this.sacc = [0, 0]; this.saccT = 1; this.vis = {}; this.autoBlink = true; this.names = new Set(); this.jaw = 0;
+    this.her = her; this.meshes = [her.parts.face, her.parts.lines, her.parts.mouth, her.parts.eyes]; this.cur = {}; this.goal = {}; this.manual = {}; this.blush = 0; this.blushGoal = 0; this.pupil = 1; this.pupilGoal = 1; this.talk = null; this.blinkT = 1.5; this.blinkP = -1; this.look = [0, 0]; this.lookGoal = [0, 0]; this.lookBias = [0, 0]; this.sacc = [0, 0]; this.saccT = 1; this.vis = {}; this.autoBlink = true; this.names = new Set(); this.jaw = 0; this.live = null;
     for (const m of this.meshes) for (const k in m.morphTargetDictionary) this.names.add(k); this.set('neutral'); this.cur = { ...this.goal };
   }
   set(name) { const e = EXPRESSIONS[name]; this.name = name; this.goal = { ...NEUTRAL, ...e.w }; this.blushGoal = e.blush || 0; this.pupilGoal = e.pupil || 1; this.lookBias = e.look || [0, 0]; }
   say(text, rate = 1) { this.talk = { ...speechKeys(text, rate), t: 0, text }; return this.talk.length; }
   hush() { this.talk = null; }
+  /** live (follow.js) = the face of a person before the camera, k = how much it leads */
   update(dt) {
+    const N = this.live, lead = N?.k ?? 0, mouth = this.talk ? 0 : lead;
     const k = 1 - Math.exp(-dt * 11), all = new Set([...Object.keys(this.cur), ...Object.keys(this.goal)]); for (const n of all) { const g = this.goal[n] || 0, c = this.cur[n] || 0; this.cur[n] = c + (g - c) * k; if (!g && this.cur[n] < 1e-3) delete this.cur[n]; }
     this.blush += (this.blushGoal - this.blush) * (1 - Math.exp(-dt * 4)); this.pupil += (this.pupilGoal - this.pupil) * k;
     // ---- lip sync: springs towards the current mouth pose, the emotion's mouth shape steps back while vowels are formed
     let pose = {}; if (this.talk) { const T = this.talk; T.t = T.clock ? T.clock() : T.t + dt; const now = T.t + .035; let q = null; for (const x of T.keys) { if (x.t > now) break; q = x; } if (q) for (const p in POSE[q.pose]) pose[p] = POSE[q.pose][p] * q.open; if (T.t > T.length) this.talk = null; T.i = q?.i; }
     const kv = 1 - Math.exp(-dt * 24); let open = 0; for (const v of VISEMES) { const c = this.vis[v] || 0; this.vis[v] = c + ((pose[v] || 0) - c) * kv; open += this.vis[v]; } this.jaw = Math.min(open, 1);
     // ---- blink
-    let bl = 0; if (this.autoBlink) { if (this.blinkP < 0) { this.blinkT -= dt; if (this.blinkT < 0) { this.blinkP = 0; this.blinkT = Math.random() < .16 ? .12 : 1.6 + Math.random() * 3.6; } } else { this.blinkP += dt; const p = this.blinkP; bl = p < .07 ? p / .07 : p < .10 ? 1 : p < .24 ? 1 - (p - .10) / .14 : 0; bl = bl * bl * (3 - 2 * bl); if (p > .24) this.blinkP = -1; } }
+    let bl = 0; if (this.autoBlink && lead < .5) { if (this.blinkP < 0) { this.blinkT -= dt; if (this.blinkT < 0) { this.blinkP = 0; this.blinkT = Math.random() < .16 ? .12 : 1.6 + Math.random() * 3.6; } } else { this.blinkP += dt; const p = this.blinkP; bl = p < .07 ? p / .07 : p < .10 ? 1 : p < .24 ? 1 - (p - .10) / .14 : 0; bl = bl * bl * (3 - 2 * bl); if (p > .24) this.blinkP = -1; } }
     // ---- small eye movements
-    this.saccT -= dt; if (this.saccT < 0) { this.saccT = .5 + Math.random() * 1.9; this.sacc = [(Math.random() - .5) * .16, (Math.random() - .5) * .08]; }
+    this.saccT -= dt; if (this.saccT < 0) { this.saccT = .5 + Math.random() * 1.9; this.sacc = [(Math.random() - .5) * .16, (Math.random() - .5) * .08]; } if (lead) { this.lookGoal = [0, 1].map(a => this.lookGoal[a] * (1 - lead) + N.eyes[a] * lead); this.sacc = this.sacc.map(x => x * (1 - lead)); }
     for (const a of [0, 1]) { const g = Math.max(-1, Math.min(1, this.lookGoal[a] + this.lookBias[a] + this.sacc[a])); this.look[a] += (g - this.look[a]) * (1 - Math.exp(-dt * 22)); }
     const w = { ...this.cur }; for (const n in this.manual) w[n] = this.manual[n]; const small = w.look_S || 0;
-    const mk = 1 - .88 * this.jaw; for (const n in w) if (n.startsWith('m_')) w[n] *= mk; for (const v of VISEMES) w[v] = Math.min(1, (w[v] || 0) + this.vis[v]);
+    const mk = (1 - .88 * this.jaw) * (1 - .88 * mouth * (N?.open ?? 0)); for (const n in w) if (n.startsWith('m_')) w[n] *= mk; if (lead) for (const n in N.w) { const x = N.w[n] * (n.startsWith('m_') ? mouth : lead); if (x > .002) w[n] = Math.max(w[n] || 0, x); } for (const v of VISEMES) w[v] = Math.min(1, (w[v] || 0) + this.vis[v]);
     const L = this.look; w.look_L = Math.max(0, L[0]); w.look_R = Math.max(0, -L[0]); w.look_U = Math.max(0, L[1]); w.look_D = Math.max(0, -L[1]);
-    for (const s of ['_L', '_R']) { const h = w['e_happy' + s] || 0; let b = Math.max(bl * (1 - h), w['e_blink' + s] || 0) ; b = Math.min(1, b + .22 * w.look_D * (1 - h)); const open_ = 1 - Math.max(b, h); for (const e of ['e_wide', 'e_jito', 'e_angry', 'e_sad', 'e_squint']) if (w[e + s]) w[e + s] *= open_; w['e_blink' + s] = b; w['e_happy' + s] = h; } w.look_S = small;
+    for (const s of ['_L', '_R']) { const h = w['e_happy' + s] || 0; let b = Math.max(Math.max(bl, lead ? N.lid[s] * lead : 0) * (1 - h), w['e_blink' + s] || 0); b = Math.min(1, b + .22 * w.look_D * (1 - h)); const open_ = 1 - Math.max(b, h); for (const e of ['e_wide', 'e_jito', 'e_angry', 'e_sad', 'e_squint']) if (w[e + s]) w[e + s] *= open_; w['e_blink' + s] = b; w['e_happy' + s] = h; } w.look_S = small;
     for (const m of this.meshes) { const D = m.morphTargetDictionary, I = m.morphTargetInfluences; for (const n in D) I[D[n]] = w[n] || 0; }
     const S = this.her.shared; S.uBlush.value = this.blush; S.uPupil.value = this.pupil; 
   }
